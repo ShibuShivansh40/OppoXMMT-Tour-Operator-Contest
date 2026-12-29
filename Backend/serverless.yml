@@ -2,7 +2,7 @@ service: oppo-mmt-ugc-backend
 
 provider:
   name: aws
-  runtime: nodejs18.x
+  runtime: nodejs22.x  # sharp (selfie booth photo processing) needs Node >= 20.9; run "npm run build:lambda" before deploying from Windows/macOS
   region: ap-south-1
   stage: dev
   environment:

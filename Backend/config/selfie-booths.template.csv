@@ -1,0 +1,17 @@
+slug,boothId,name,city,state,active
+chennai-besant-nagar,CHE-01,Besant Nagar Beach,Chennai,Tamil Nadu,yes
+goa-vagator,GOA-01,Vagator Beach,Goa,Goa,yes
+munnar-eravikulam,MUN-01,Eravikulam National Park (Rajamala),Munnar,Kerala,yes
+jaipur-jal-mahal,JAI-01,Jal Mahal Promenade (Man Sagar Lake),Jaipur,Rajasthan,yes
+delhi-qutub-minar,DEL-01,Qutub Minar,Delhi,Delhi,yes
+gokarna-kudle,GOK-01,Kudle Beach,Gokarna,Karnataka,yes
+gokarna-om-beach,GOK-02,Om Beach,Gokarna,Karnataka,yes
+alibaug-kihim,ALI-01,Kihim Beach,Alibaug,Maharashtra,yes
+goa-baga-calangute,GOA-02,Baga-Calangute Beach Promenade,Goa,Goa,yes
+jaipur-hawa-mahal,JAI-02,City Palace / Hawa Mahal,Jaipur,Rajasthan,yes
+mysuru-brindavan,MYS-01,Brindavan Gardens / KRS Dam,Mysuru,Karnataka,yes
+chennai-marina,CHE-02,Marina Beach Promenade,Chennai,Tamil Nadu,yes
+vizag-rushikonda,VIZ-01,Rushikonda Beach,Vizag,Andhra Pradesh,yes
+alibaug-mandwa-jetty,ALI-02,Mandwa Ro-Ro Jetty,Alibaug,Maharashtra,yes
+pondicherry-rock-beach,PON-01,Rock Beach Promenade,Pondicherry,Puducherry,yes
+kochi-marine-drive,KOC-01,Marine Drive Waterfront,Kochi,Kerala,yes

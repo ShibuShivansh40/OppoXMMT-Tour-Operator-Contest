@@ -18,6 +18,41 @@ const { pageAuthMiddleware } = require('./middleware/auth');
 app.use('/MMT_Dashboard', pageAuthMiddleware('mmt'));
 app.use('/Oppo_Dashboard', pageAuthMiddleware('oppo'));
 
+// ---------------------------------------------------------------------------
+// OPPO Find X10 Selfie Booth contest
+//   /FindX10-selfiebooth            -> base booth (Delhi)
+//   /FindX10-selfiebooth/<slug>     -> that booth (unknown slugs show an error, never Delhi)
+// ---------------------------------------------------------------------------
+if (process.env.TRUST_PROXY) {
+  // e.g. TRUST_PROXY=1 behind a single load balancer / Nginx, so req.ip is the visitor's IP
+  app.set('trust proxy', /^\d+$/.test(process.env.TRUST_PROXY) ? Number(process.env.TRUST_PROXY) : process.env.TRUST_PROXY);
+}
+// Admin dashboard (API + page). Registered before the booth routes so "admin" is never read as a booth slug.
+// The dashboard files are kept out of the Git repo: when selfiebooth/admin.js is not present the app runs
+// without it and /FindX10-selfiebooth/admin answers 404.
+const fs = require('fs');
+const selfieAdminFile = path.join(__dirname, 'selfiebooth/admin.js');
+if (fs.existsSync(selfieAdminFile)) {
+  const selfieAdmin = require(selfieAdminFile);
+  app.use('/api/selfiebooth/admin', selfieAdmin.router);
+  app.get(/^\/findx10-selfiebooth\/admin\/?$/i, (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    res.set('X-Frame-Options', 'DENY');
+    res.sendFile(path.join(__dirname, 'selfiebooth/admin-ui/index.html'));
+  });
+} else {
+  console.log('[SelfieBooth] Admin dashboard not installed on this server.');
+  app.use('/api/selfiebooth/admin', (req, res) => res.status(404).json({ success: false, message: 'Not found.' }));
+  app.get(/^\/findx10-selfiebooth\/admin\/?$/i, (req, res) => res.status(404).send('Not found.'));
+}
+const selfieBoothRouter = require('./selfiebooth/routes');
+app.use('/api/selfiebooth', selfieBoothRouter);
+app.get(/^\/findx10-selfiebooth(?:\/[^/]*)?\/?$/i, (req, res) => {
+  res.set('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, '../Frontend/SelfieBooth/index.html'));
+});
+
 // Serve static frontend assets
 app.use(express.static(path.join(__dirname, '../Frontend')));
 

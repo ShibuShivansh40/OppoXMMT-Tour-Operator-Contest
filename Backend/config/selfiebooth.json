@@ -1,0 +1,37 @@
+{
+  "_note": "Dates are placeholders until the client confirms them. SELFIE_OPENS_AT / SELFIE_CLOSES_AT in .env override them.",
+  "campaignId": "findx10-selfiebooth-2026",
+  "campaignName": "OPPO x MakeMyTrip Selfie Booth Contest",
+  "_previewModeNote": "previewMode true = landing page preview: the form works but nothing is uploaded or saved, and the test OTP is shown on the page. Set false (or SELFIE_PREVIEW_MODE=false) for the live contest.",
+  "previewMode": true,
+  "opensAt": "2026-12-20T00:00:00+05:30",
+  "closesAt": "2027-01-31T23:59:59+05:30",
+  "maxFileMB": 10,
+  "allowedTypes": [
+    "image/jpeg",
+    "image/png"
+  ],
+  "captionMax": 150,
+  "nameMax": 80,
+  "otp": {
+    "enabled": true,
+    "length": 6,
+    "ttlSeconds": 300,
+    "maxAttempts": 5,
+    "resendCooldownSeconds": 30,
+    "maxSendsPerWindow": 3,
+    "sendWindowSeconds": 600,
+    "verificationTokenMinutes": 30
+  },
+  "legal": {
+    "termsVersion": "draft-v0",
+    "privacyVersion": "draft-v0",
+    "marketingWordingVersion": "draft-v0",
+    "termsUrl": "#terms",
+    "privacyUrl": "#privacy"
+  },
+  "prizes": {
+    "phone": 3,
+    "voucher": 7
+  }
+}

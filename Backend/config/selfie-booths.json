@@ -1,0 +1,22 @@
+{
+  "_note": "Booth list from the MMT x OPPO location-wise dispatch checklist (24 Dec 2026). 'slug' is the URL suffix printed in each booth's QR code: lowercase city + landmark, words joined by hyphens. A visit with no suffix uses baseBoothSlug. Jaipur City Palace / Hawa Mahal is marked as the alternate site on the checklist.",
+  "baseBoothSlug": "delhi-qutub-minar",
+  "booths": [
+    { "slug": "chennai-besant-nagar",   "boothId": "CHE-01", "name": "Besant Nagar Beach",                   "city": "Chennai",     "state": "Tamil Nadu",     "active": true },
+    { "slug": "goa-vagator",            "boothId": "GOA-01", "name": "Vagator Beach",                        "city": "Goa",         "state": "Goa",            "active": true },
+    { "slug": "munnar-eravikulam",      "boothId": "MUN-01", "name": "Eravikulam National Park (Rajamala)",  "city": "Munnar",      "state": "Kerala",         "active": true },
+    { "slug": "jaipur-jal-mahal",       "boothId": "JAI-01", "name": "Jal Mahal Promenade (Man Sagar Lake)", "city": "Jaipur",      "state": "Rajasthan",      "active": true },
+    { "slug": "delhi-qutub-minar",      "boothId": "DEL-01", "name": "Qutub Minar",                          "city": "Delhi",       "state": "Delhi",          "active": true },
+    { "slug": "gokarna-kudle",          "boothId": "GOK-01", "name": "Kudle Beach",                          "city": "Gokarna",     "state": "Karnataka",      "active": true },
+    { "slug": "gokarna-om-beach",       "boothId": "GOK-02", "name": "Om Beach",                             "city": "Gokarna",     "state": "Karnataka",      "active": true },
+    { "slug": "alibaug-kihim",          "boothId": "ALI-01", "name": "Kihim Beach",                          "city": "Alibaug",     "state": "Maharashtra",    "active": true },
+    { "slug": "goa-baga-calangute",     "boothId": "GOA-02", "name": "Baga-Calangute Beach Promenade",       "city": "Goa",         "state": "Goa",            "active": true },
+    { "slug": "jaipur-hawa-mahal",      "boothId": "JAI-02", "name": "City Palace / Hawa Mahal",             "city": "Jaipur",      "state": "Rajasthan",      "active": true },
+    { "slug": "mysuru-brindavan",       "boothId": "MYS-01", "name": "Brindavan Gardens / KRS Dam",          "city": "Mysuru",      "state": "Karnataka",      "active": true },
+    { "slug": "chennai-marina",         "boothId": "CHE-02", "name": "Marina Beach Promenade",               "city": "Chennai",     "state": "Tamil Nadu",     "active": true },
+    { "slug": "vizag-rushikonda",       "boothId": "VIZ-01", "name": "Rushikonda Beach",                     "city": "Vizag",       "state": "Andhra Pradesh", "active": true },
+    { "slug": "alibaug-mandwa-jetty",   "boothId": "ALI-02", "name": "Mandwa Ro-Ro Jetty",                   "city": "Alibaug",     "state": "Maharashtra",    "active": true },
+    { "slug": "pondicherry-rock-beach", "boothId": "PON-01", "name": "Rock Beach Promenade",                 "city": "Pondicherry", "state": "Puducherry",     "active": true },
+    { "slug": "kochi-marine-drive",     "boothId": "KOC-01", "name": "Marine Drive Waterfront",              "city": "Kochi",       "state": "Kerala",         "active": true }
+  ]
+}
