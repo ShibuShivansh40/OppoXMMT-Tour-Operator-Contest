@@ -5,12 +5,6 @@ const { contest, formatIST, opensAtMs } = require('./config');
 const MESSAGES = {
   NAME_MISSING: 'Please enter your full name.',
   INVALID_MOBILE: 'Please enter a valid 10-digit Indian mobile number.',
-  OTP_INCORRECT: "That code doesn't match. Please try again.",
-  OTP_EXPIRED: 'Your code has expired. Request a new code to continue.',
-  OTP_REQUIRED: 'Please verify your mobile number to continue.',
-  OTP_COOLDOWN: 'Please wait a few seconds before requesting another code.',
-  OTP_TOO_MANY: 'Too many codes requested. Please try again in a few minutes.',
-  OTP_SEND_FAILED: "We couldn't send the code. Please try again.",
   INVALID_EMAIL: 'Please enter a valid email address.',
   NO_PHOTO: 'Please upload your booth photo to enter.',
   UNSUPPORTED_IMAGE: 'Please upload a JPG, JPEG or PNG image.',

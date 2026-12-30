@@ -13,7 +13,7 @@ const MONGO_URI = process.env.SELFIE_MONGODB_URI || process.env.MONGODB_URI;
 const DB_NAME = process.env.SELFIE_DB_NAME || 'oppoxmmt_selfiebooth';
 
 let client = null;
-let col = null; // { entries, otps, tickets, counters, audit }
+let col = null; // { entries, tickets, counters, audit }
 let ready = null;
 
 class DuplicateKeyError extends Error {
@@ -114,7 +114,6 @@ async function initMongo() {
   const db = client.db(DB_NAME);
   col = {
     entries: db.collection('entries'),
-    otps: db.collection('otp_codes'),
     tickets: db.collection('upload_tickets'),
     counters: db.collection('counters'),
     audit: db.collection('audit_log')
@@ -128,8 +127,6 @@ async function initMongo() {
     col.entries.createIndex({ campaignId: 1, 'booth.city': 1, submittedAt: -1 }),
     col.entries.createIndex({ campaignId: 1, 'moderation.status': 1 }),
     col.entries.createIndex({ campaignId: 1, 'prize.stage': 1 }),
-    col.otps.createIndex({ mobile: 1 }, { unique: true }),
-    col.otps.createIndex({ purgeAt: 1 }, { expireAfterSeconds: 0 }),
     col.tickets.createIndex({ ticketId: 1 }, { unique: true }),
     col.tickets.createIndex({ purgeAt: 1 }, { expireAfterSeconds: 0 }),
     col.audit.createIndex({ entryId: 1, at: -1 })
@@ -171,19 +168,6 @@ const mongoImpl = {
   },
   async addDuplicateFlag(entryId, flag) {
     await col.entries.updateOne({ entryId }, { $addToSet: { duplicateFlags: flag } });
-  },
-  async getOtp(mobile) {
-    return col.otps.findOne({ mobile });
-  },
-  async saveOtp(record) {
-    await col.otps.replaceOne({ mobile: record.mobile }, record, { upsert: true });
-  },
-  async incrementOtpAttempts(mobile) {
-    await col.otps.updateOne({ mobile }, { $inc: { attempts: 1 } });
-  },
-  async deleteOtpCode(mobile) {
-    // keep the send-rate history, drop the code itself
-    await col.otps.updateOne({ mobile }, { $unset: { codeHash: '', expiresAt: '' } });
   },
   async createTicket(ticket) {
     await col.tickets.insertOne({ ...ticket });
@@ -234,7 +218,7 @@ const mongoImpl = {
 // ---------------------------------------------------------------------------
 // In-memory implementation (localhost without MongoDB)
 // ---------------------------------------------------------------------------
-const mem = { entries: [], otps: new Map(), tickets: new Map(), counters: new Map(), audit: [] };
+const mem = { entries: [], tickets: new Map(), counters: new Map(), audit: [] };
 const clone = (o) => (o ? structuredClone(o) : o);
 
 const memoryImpl = {
@@ -268,20 +252,6 @@ const memoryImpl = {
   async addDuplicateFlag(entryId, flag) {
     const e = mem.entries.find((x) => x.entryId === entryId);
     if (e && !e.duplicateFlags.some((f) => f.entryId === flag.entryId && f.type === flag.type)) e.duplicateFlags.push(flag);
-  },
-  async getOtp(mobile) {
-    return clone(mem.otps.get(mobile) || null);
-  },
-  async saveOtp(record) {
-    mem.otps.set(record.mobile, clone(record));
-  },
-  async incrementOtpAttempts(mobile) {
-    const r = mem.otps.get(mobile);
-    if (r) r.attempts = (r.attempts || 0) + 1;
-  },
-  async deleteOtpCode(mobile) {
-    const r = mem.otps.get(mobile);
-    if (r) { delete r.codeHash; delete r.expiresAt; }
   },
   async createTicket(ticket) {
     mem.tickets.set(ticket.ticketId, clone(ticket));

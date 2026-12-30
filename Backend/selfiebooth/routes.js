@@ -2,9 +2,7 @@
  * Public API for the Find X10 Selfie Booth contest, mounted at /api/selfiebooth.
  *
  *   GET  /booth[/:slug]        resolve booth + contest state + form settings
- *   POST /otp/send             { boothSlug, mobile }
- *   POST /otp/verify           { mobile, code }               -> verificationToken
- *   POST /upload-ticket        { boothSlug, mobile, fileType, fileSize, verificationToken }
+ *   POST /upload-ticket        { boothSlug, mobile, fileType, fileSize }
  *   PUT  /local-upload/:ticket (local storage driver only)    raw image body
  *   POST /entries              final submission (idempotent on idempotencyKey)
  */
@@ -16,7 +14,6 @@ const cfg = require('./config');
 const { MESSAGES, SelfieError, contestNotOpenMessage } = require('./messages');
 const store = require('./store');
 const storage = require('./storage');
-const otp = require('./otp');
 const { processPhoto, hammingDistance } = require('./image');
 
 const router = express.Router();
@@ -58,14 +55,21 @@ function requireOpen() {
   if (status === 'closed') throw new SelfieError('CONTEST_CLOSED', 403);
 }
 
-function requireMobile(raw) {
-  const mobile = otp.normalizeMobile(raw);
-  if (!mobile) throw new SelfieError('INVALID_MOBILE', 400);
-  return mobile;
+// Indian mobile number -> +91XXXXXXXXXX, or null if it isn't one.
+function normalizeMobile(input) {
+  let digits = String(input || '').replace(/[\s\-().]/g, '');
+  if (digits.startsWith('+')) digits = digits.slice(1);
+  if (!/^\d+$/.test(digits)) return null;
+  if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+  if (!/^[6-9]\d{9}$/.test(digits)) return null;
+  return '+91' + digits;
 }
 
-function requireVerified(token, mobile) {
-  if (contest.otp.enabled && !otp.checkToken(token, mobile)) throw new SelfieError('OTP_REQUIRED', 401);
+function requireMobile(raw) {
+  const mobile = normalizeMobile(raw);
+  if (!mobile) throw new SelfieError('INVALID_MOBILE', 400);
+  return mobile;
 }
 
 function entryResponse(entry) {
@@ -110,9 +114,6 @@ router.get(['/booth', '/booth/:slug'], limiter(1, 120), (req, res) => {
     booth: cfg.publicBooth(booth),
     contest: contestInfo(),
     form: {
-      otpEnabled: contest.otp.enabled,
-      otpLength: contest.otp.length,
-      resendCooldownSeconds: contest.otp.resendCooldownSeconds,
       maxFileMB: contest.maxFileMB,
       allowedTypes: contest.allowedTypes,
       captionMax: contest.captionMax,
@@ -123,30 +124,6 @@ router.get(['/booth', '/booth/:slug'], limiter(1, 120), (req, res) => {
 });
 
 // ---------------------------------------------------------------------------
-// OTP
-// ---------------------------------------------------------------------------
-router.post('/otp/send', limiter(10, 60), asyncRoute(async (req, res) => {
-  if (!contest.otp.enabled) return res.json({ success: true, otpEnabled: false });
-  const booth = requireBooth(req.body.boothSlug);
-  requireOpen();
-  const mobile = requireMobile(req.body.mobile);
-
-  // Tell people straight away if they've already entered at this booth.
-  if (await store.findEntryByMobileBooth(contest.campaignId, booth.boothId, mobile)) {
-    throw new SelfieError('DUPLICATE_ENTRY', 409);
-  }
-
-  const result = await otp.sendOtp(mobile);
-  return res.json({ success: true, ...result });
-}));
-
-router.post('/otp/verify', limiter(10, 60), asyncRoute(async (req, res) => {
-  const mobile = requireMobile(req.body.mobile);
-  const verificationToken = await otp.verifyOtp(mobile, String(req.body.code || '').trim());
-  return res.json({ success: true, verificationToken });
-}));
-
-// ---------------------------------------------------------------------------
 // Upload ticket: permission to upload exactly one photo for this booth + mobile
 // ---------------------------------------------------------------------------
 router.post('/upload-ticket', limiter(10, 60), asyncRoute(async (req, res) => {
@@ -154,7 +131,6 @@ router.post('/upload-ticket', limiter(10, 60), asyncRoute(async (req, res) => {
   const booth = requireBooth(req.body.boothSlug);
   requireOpen();
   const mobile = requireMobile(req.body.mobile);
-  requireVerified(req.body.verificationToken, mobile);
 
   const fileType = String(req.body.fileType || '').toLowerCase();
   const fileSize = Number(req.body.fileSize);
@@ -225,7 +201,6 @@ router.post('/entries', limiter(10, 40), asyncRoute(async (req, res) => {
   const fullName = String(body.fullName || '').replace(/\s+/g, ' ').trim();
   if (fullName.length < 2 || fullName.length > contest.nameMax) throw new SelfieError('NAME_MISSING', 400, { field: 'fullName' });
   const mobile = requireMobile(body.mobile);
-  requireVerified(body.verificationToken, mobile);
   const email = String(body.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 254) throw new SelfieError('INVALID_EMAIL', 400, { field: 'email' });
   if (!body.ticketId) throw new SelfieError('NO_PHOTO', 400, { field: 'photo' });
@@ -291,7 +266,7 @@ router.post('/entries', limiter(10, 40), asyncRoute(async (req, res) => {
     submittedAtIST: cfg.istTimestamp(now),
     fullName,
     mobile,
-    mobileVerified: contest.otp.enabled,
+    mobileVerified: false,
     email,
     caption: caption || null,
     photo: {

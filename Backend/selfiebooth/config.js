@@ -14,9 +14,6 @@ const boothFile = readJson('selfie-booths.json');
 // Env overrides (handy for testing "not open" / "closed" states on localhost)
 if (process.env.SELFIE_OPENS_AT) contest.opensAt = process.env.SELFIE_OPENS_AT;
 if (process.env.SELFIE_CLOSES_AT) contest.closesAt = process.env.SELFIE_CLOSES_AT;
-if (process.env.SELFIE_OTP_ENABLED !== undefined && process.env.SELFIE_OTP_ENABLED !== '') {
-  contest.otp.enabled = process.env.SELFIE_OTP_ENABLED === 'true';
-}
 
 if (process.env.SELFIE_PREVIEW_MODE !== undefined && process.env.SELFIE_PREVIEW_MODE !== '') {
   contest.previewMode = process.env.SELFIE_PREVIEW_MODE === 'true';

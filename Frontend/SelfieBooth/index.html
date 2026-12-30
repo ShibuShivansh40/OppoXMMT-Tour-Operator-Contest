@@ -479,13 +479,6 @@
     .phone input { flex: 1; min-width: 0; border: 0; outline: none; padding: 14px 14px; font-size: 1rem; letter-spacing: .04em; background: transparent; font-variant-numeric: tabular-nums; }
     .phone input[readonly] { color: var(--muted); }
     .phone input::placeholder { letter-spacing: 0; }
-    .otp-box { margin-top: 14px; padding: 18px; border-radius: 18px; background: var(--ice-2); border: 1px solid #cfe7fb; }
-    .otp-box label { display: block; font-size: .88rem; font-weight: 600; color: var(--text); margin-bottom: 10px; }
-    .otp-row { display: flex; gap: 10px; }
-    .otp-row .input { letter-spacing: .5em; font-family: var(--font-display); font-weight: 600; text-align: center; font-size: 1.3rem; padding-left: calc(16px + .5em); }
-    .otp-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: .82rem; color: var(--muted); }
-    .dev-code { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: #fef3c7; color: #92400e; font-size: .8rem; font-weight: 600; }
-    .verified { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: #ecfdf5; border: 1px solid #a7f3d0; color: var(--success); font-weight: 600; font-size: .82rem; }
 
     .drop {
       position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
@@ -677,7 +670,6 @@
       .form-card { padding: 28px 16px; }
       .phone .cc { padding: 0 10px 0 12px; }
       .phone input { padding: 14px 10px; }
-      #sendOtpBtn { padding: 10px 14px; }
       .prize { padding: 24px 20px; gap: 10px; }
       .prize-phone .art { width: 104px; }
       .voucher { width: 116px; height: 78px; padding: 10px 12px; }
@@ -978,7 +970,7 @@
                 <input class="input" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Enter your full name" maxlength="80" required>
               </div>
 
-              <!-- Mobile + OTP -->
+              <!-- Mobile -->
               <div class="field" id="mobileField">
                 <label for="mobile">Mobile number<span class="req" aria-hidden="true">*</span></label>
                 <div class="phone-row">
@@ -986,25 +978,8 @@
                     <span class="cc">+91</span>
                     <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" maxlength="10" required aria-describedby="mobileHelp">
                   </div>
-                  <button type="button" class="btn-ghost" id="sendOtpBtn" hidden>Send code</button>
                 </div>
-                <p class="help" id="mobileHelp">Enter your 10-digit mobile number. We'll use this to verify your entry and contact you if you win.</p>
-                <div id="verifiedBadge" hidden>
-                  <span class="verified"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mobile number verified</span>
-                  <button type="button" class="link-btn" id="changeMobileBtn" style="margin-left:10px">Change</button>
-                </div>
-                <div class="otp-box" id="otpBox" hidden>
-                  <label for="otp">Enter the 6-digit code sent to your mobile number</label>
-                  <div class="otp-row">
-                    <input class="input" id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
-                    <button type="button" class="btn-ghost" id="verifyOtpBtn">Verify</button>
-                  </div>
-                  <div class="otp-meta">
-                    <span id="otpSentTo"></span>
-                    <button type="button" class="link-btn" id="resendBtn" disabled>Resend code</button>
-                  </div>
-                  <div class="dev-code" id="devCode" hidden></div>
-                </div>
+                <p class="help" id="mobileHelp">Enter your 10-digit mobile number. We'll use this to contact you if you win.</p>
               </div>
 
               <!-- Email -->
@@ -1112,9 +1087,6 @@
       var MSG = {
         NAME_MISSING: 'Please enter your full name.',
         INVALID_MOBILE: 'Please enter a valid 10-digit Indian mobile number.',
-        OTP_INCORRECT: "That code doesn't match. Please try again.",
-        OTP_EXPIRED: 'Your code has expired. Request a new code to continue.',
-        OTP_REQUIRED: 'Please verify your mobile number to continue.',
         INVALID_EMAIL: 'Please enter a valid email address.',
         NO_PHOTO: 'Please upload your booth photo to enter.',
         UNSUPPORTED_IMAGE: 'Please upload a JPG, JPEG or PNG image.',
@@ -1127,8 +1099,7 @@
         CONTEST_CLOSED: 'Entries are now closed. Thank you for being part of the OPPO x MakeMyTrip Selfie Booth Contest.'
       };
       var FIELD_FOR_CODE = {
-        NAME_MISSING: 'name', INVALID_MOBILE: 'mobile', OTP_INCORRECT: 'mobile', OTP_EXPIRED: 'mobile', OTP_REQUIRED: 'mobile',
-        OTP_COOLDOWN: 'mobile', OTP_TOO_MANY: 'mobile', OTP_SEND_FAILED: 'mobile', INVALID_EMAIL: 'email',
+        NAME_MISSING: 'name', INVALID_MOBILE: 'mobile', INVALID_EMAIL: 'email',
         NO_PHOTO: 'photo', UNSUPPORTED_IMAGE: 'photo', IMAGE_TOO_LARGE: 'photo', UPLOAD_FAILED: 'photo',
         CAPTION_TOO_LONG: 'caption', CHECKBOX_MISSING: 'consent'
       };
@@ -1138,9 +1109,7 @@
       var $ = function (id) { return document.getElementById(id); };
       var el = {
         fullName: $('fullName'), mobile: $('mobile'), email: $('email'), caption: $('caption'), photo: $('photo'),
-        otp: $('otp'), sendOtpBtn: $('sendOtpBtn'), verifyOtpBtn: $('verifyOtpBtn'), resendBtn: $('resendBtn'),
-        otpBox: $('otpBox'), otpSentTo: $('otpSentTo'), devCode: $('devCode'), verifiedBadge: $('verifiedBadge'),
-        changeMobileBtn: $('changeMobileBtn'), dropZone: $('dropZone'), photoPreview: $('photoPreview'),
+        dropZone: $('dropZone'), photoPreview: $('photoPreview'),
         previewImg: $('previewImg'), previewName: $('previewName'), previewSize: $('previewSize'),
         cAge: $('cAge'), cRights: $('cRights'), cTerms: $('cTerms'), cMarketing: $('cMarketing'),
         form: $('entryForm'), submitBtn: $('submitBtn'), submitLabel: $('submitLabel'), progress: $('progress'),
@@ -1151,10 +1120,9 @@
 
       var state = {
         slug: '', booth: null, cfg: null,
-        verified: null,          // { mobile, token }
         file: null, previewUrl: null,
         upload: null,            // { file, mobile, ticketId } once the photo is in storage
-        idemKey: null, submitting: false, done: false, resendTimer: null
+        idemKey: null, submitting: false, done: false
       };
 
       // ---------------------------------------------------------------------
@@ -1207,7 +1175,7 @@
           sessionStorage.setItem(storeKey(), JSON.stringify({
             fullName: el.fullName.value, mobile: el.mobile.value, email: el.email.value, caption: el.caption.value,
             cAge: el.cAge.checked, cRights: el.cRights.checked, cTerms: el.cTerms.checked, cMarketing: el.cMarketing.checked,
-            verified: state.verified, idemKey: state.idemKey
+            idemKey: state.idemKey
           }));
         } catch (e) { /* private mode */ }
       }
@@ -1219,7 +1187,6 @@
           el.caption.value = s.caption || '';
           el.cAge.checked = !!s.cAge; el.cRights.checked = !!s.cRights; el.cTerms.checked = !!s.cTerms; el.cMarketing.checked = !!s.cMarketing;
           if (s.idemKey) state.idemKey = s.idemKey;
-          if (s.verified && s.verified.mobile === el.mobile.value) state.verified = s.verified;
         } catch (e) { /* ignore */ }
       }
 
@@ -1302,72 +1269,10 @@
       }
 
       // ---------------------------------------------------------------------
-      // Mobile + OTP
+      // Mobile
       // ---------------------------------------------------------------------
       function mobileDigits() { return el.mobile.value.replace(/\D/g, ''); }
       function validMobile(d) { return /^[6-9]\d{9}$/.test(d); }
-      function otpEnabled() { return state.cfg && state.cfg.form.otpEnabled; }
-
-      function renderMobileState() {
-        if (!otpEnabled()) { el.sendOtpBtn.hidden = true; return; }
-        var verified = state.verified && state.verified.mobile === mobileDigits();
-        el.verifiedBadge.hidden = !verified;
-        el.mobile.readOnly = !!verified;
-        el.sendOtpBtn.hidden = !!verified;
-        if (verified) el.otpBox.hidden = true;
-      }
-
-      function startResendTimer(seconds) {
-        clearInterval(state.resendTimer);
-        var left = seconds;
-        el.resendBtn.disabled = true;
-        el.resendBtn.textContent = 'Resend code in ' + left + 's';
-        state.resendTimer = setInterval(function () {
-          left -= 1;
-          if (left <= 0) {
-            clearInterval(state.resendTimer);
-            el.resendBtn.disabled = false; el.resendBtn.textContent = 'Resend code';
-          } else {
-            el.resendBtn.textContent = 'Resend code in ' + left + 's';
-          }
-        }, 1000);
-      }
-
-      function sendOtp() {
-        clearFieldError('mobile');
-        var d = mobileDigits();
-        if (!validMobile(d)) { fieldError('mobile', MSG.INVALID_MOBILE); el.mobile.focus(); return; }
-        el.sendOtpBtn.disabled = true; el.resendBtn.disabled = true;
-        api('/otp/send', { boothSlug: state.slug, mobile: d }).then(function (res) {
-          el.otpBox.hidden = false;
-          el.otpSentTo.textContent = 'Sent to +91 ' + d;
-          el.otp.value = '';
-          el.otp.focus();
-          startResendTimer(res.resendAfterSeconds || 30);
-          if (res.devCode) { el.devCode.hidden = false; el.devCode.textContent = 'Test mode - your code is ' + res.devCode; }
-          else el.devCode.hidden = true;
-        }).catch(function (err) {
-          if (err.code === 'OTP_COOLDOWN' && err.data && err.data.retryAfter) startResendTimer(err.data.retryAfter);
-          else el.resendBtn.disabled = false;
-          showServerError(err, 'OTP_SEND_FAILED');
-        }).then(function () { el.sendOtpBtn.disabled = false; });
-      }
-
-      function verifyOtp() {
-        clearFieldError('mobile');
-        var code = el.otp.value.replace(/\D/g, '');
-        if (code.length !== (state.cfg.form.otpLength || 6)) { fieldError('mobile', MSG.OTP_INCORRECT); el.otp.focus(); return; }
-        el.verifyOtpBtn.disabled = true;
-        var d = mobileDigits();
-        api('/otp/verify', { mobile: d, code: code }).then(function (res) {
-          state.verified = { mobile: d, token: res.verificationToken };
-          clearInterval(state.resendTimer);
-          renderMobileState(); saveSession();
-        }).catch(function (err) {
-          showServerError(err, 'OTP_INCORRECT');
-          el.otp.select();
-        }).then(function () { el.verifyOtpBtn.disabled = false; });
-      }
 
       // ---------------------------------------------------------------------
       // Photo
@@ -1440,7 +1345,6 @@
         if (name.length < 2) bad('name', MSG.NAME_MISSING);
         var d = mobileDigits();
         if (!validMobile(d)) bad('mobile', MSG.INVALID_MOBILE);
-        else if (otpEnabled() && !(state.verified && state.verified.mobile === d)) bad('mobile', MSG.OTP_REQUIRED);
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.email.value.trim())) bad('email', MSG.INVALID_EMAIL);
         if (!state.file) bad('photo', MSG.NO_PHOTO);
         if (!(el.cAge.checked && el.cRights.checked && el.cTerms.checked)) bad('consent', MSG.CHECKBOX_MISSING);
@@ -1482,14 +1386,13 @@
         }
 
         var d = mobileDigits();
-        var token = state.verified ? state.verified.token : null;
         var stage = 'upload';
         setSubmitting(true, 'Preparing your photo…', 0.03);
 
         var ready = (state.upload && state.upload.file === state.file && state.upload.mobile === d)
           ? Promise.resolve(state.upload)
           : api('/upload-ticket', {
-              boothSlug: state.slug, mobile: d, fileType: fileType(state.file), fileSize: state.file.size, verificationToken: token
+              boothSlug: state.slug, mobile: d, fileType: fileType(state.file), fileSize: state.file.size
             }).then(function (t) {
               return uploadFile(t.upload, state.file, function (p) {
                 setSubmitting(true, 'Uploading photo… ' + Math.round(p * 100) + '%', 0.05 + p * 0.85);
@@ -1510,7 +1413,6 @@
             email: el.email.value,
             caption: el.caption.value,
             ticketId: up.ticketId,
-            verificationToken: token,
             consents: { ageEligibility: el.cAge.checked, photoRights: el.cRights.checked, termsPrivacy: el.cTerms.checked },
             marketingOptIn: el.cMarketing.checked
           });
@@ -1520,7 +1422,6 @@
         }).catch(function (err) {
           setSubmitting(false);
           if (err.code === 'UPLOAD_FAILED' || err.code === 'NO_PHOTO') state.upload = null; // re-upload next time
-          if (err.code === 'OTP_REQUIRED') { state.verified = null; renderMobileState(); }
           showServerError(err, stage === 'upload' ? 'UPLOAD_FAILED' : 'SUBMISSION_FAILED');
           saveSession();
         });
@@ -1540,26 +1441,7 @@
           var d = el.mobile.value.replace(/\D/g, '').slice(0, 10);
           if (el.mobile.value !== d) el.mobile.value = d;
           clearFieldError('mobile');
-          if (state.verified && state.verified.mobile !== d) state.verified = null;
           if (state.upload && state.upload.mobile !== d) state.upload = null;
-          el.otpBox.hidden = true;
-          renderMobileState();
-        });
-        el.mobile.addEventListener('keydown', function (e) { if (e.key === 'Enter' && otpEnabled()) { e.preventDefault(); sendOtp(); } });
-        el.sendOtpBtn.addEventListener('click', sendOtp);
-        el.resendBtn.addEventListener('click', sendOtp);
-        el.verifyOtpBtn.addEventListener('click', verifyOtp);
-        el.otp.addEventListener('input', function () {
-          var v = el.otp.value.replace(/\D/g, '').slice(0, state.cfg.form.otpLength || 6);
-          if (el.otp.value !== v) el.otp.value = v;
-          clearFieldError('mobile');
-          if (v.length === (state.cfg.form.otpLength || 6)) verifyOtp();
-        });
-        el.otp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); verifyOtp(); } });
-        el.changeMobileBtn.addEventListener('click', function () {
-          state.verified = null; state.upload = null;
-          el.mobile.readOnly = false; renderMobileState(); saveSession();
-          el.mobile.focus(); el.mobile.select();
         });
 
         el.caption.addEventListener('input', function () {
@@ -1616,7 +1498,6 @@
           loadSession();
           if (!state.idemKey) state.idemKey = uuid();
           el.caption.dispatchEvent(new Event('input'));
-          renderMobileState();
           bind();
           show('viewContent');
           requestAnimationFrame(function () { document.body.classList.add('ready'); });
