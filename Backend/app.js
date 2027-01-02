@@ -28,7 +28,7 @@ if (process.env.TRUST_PROXY) {
   app.set('trust proxy', /^\d+$/.test(process.env.TRUST_PROXY) ? Number(process.env.TRUST_PROXY) : process.env.TRUST_PROXY);
 }
 // Admin dashboard (API + page). Registered before the booth routes so "admin" is never read as a booth slug.
-// The dashboard files are kept out of the Git repo: when selfiebooth/admin.js is not present the app runs
+// The dashboard is optional: when selfiebooth/admin.js is not present the app runs
 // without it and /FindX10-selfiebooth/admin answers 404.
 const fs = require('fs');
 const selfieAdminFile = path.join(__dirname, 'selfiebooth/admin.js');

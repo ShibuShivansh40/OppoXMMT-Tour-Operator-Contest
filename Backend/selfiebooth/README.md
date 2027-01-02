@@ -8,8 +8,8 @@ Contest page: `https://oppoxmmt.com/FindX10-selfiebooth/<booth>`
 |---|---|
 | Contest page (one page for every booth) | `Frontend/SelfieBooth/index.html` (+ `assets/`) |
 | Participant API `/api/selfiebooth/*` | `Backend/selfiebooth/routes.js` |
-| Admin API `/api/selfiebooth/admin/*` | `Backend/selfiebooth/admin.js` (not in Git, see below) |
-| Admin dashboard page | `Backend/selfiebooth/admin-ui/index.html` (not in Git, see below) |
+| Admin API `/api/selfiebooth/admin/*` | `Backend/selfiebooth/admin.js` |
+| Admin dashboard page | `Backend/selfiebooth/admin-ui/index.html` |
 | Contest settings (dates, limits, preview mode, prize slots) | `Backend/config/selfiebooth.json` |
 | Booth list | `Backend/config/selfie-booths.json` (import from CSV, see below) |
 | Data | MongoDB database `oppoxmmt_selfiebooth` on the same cluster as the tour contest: `entries`, `upload_tickets`, `counters`, `audit_log` |
@@ -29,7 +29,7 @@ cd Backend
 npm install
 # Backend/.env (gitignored) — minimum for local:
 #   PORT=8090
-#   SELFIE_ADMIN_PASSWORD=<10+ characters>
+#   SELFIE_ADMIN_PASSWORD=<16+ characters, mixed case, digits, symbols>
 #   SELFIE_ADMIN_SECRET=<long random string>
 node app.js
 ```
@@ -38,12 +38,10 @@ Open `http://localhost:8090/FindX10-selfiebooth/jaipur-jal-mahal`. There is no O
 
 ## Admin dashboard
 
-The dashboard files (`selfiebooth/admin.js`, `selfiebooth/admin-ui/`) are deliberately **kept out of this repository** (see `.gitignore`).
-A server without them runs the contest normally and answers 404 at `/FindX10-selfiebooth/admin`. To run the dashboard, copy both
-into `Backend/selfiebooth/` on that machine and restart.
+Open `/FindX10-selfiebooth/admin`. The password lives only in the server's `Backend/.env`, never in this repository.
 
-Switched off until `SELFIE_ADMIN_PASSWORD` (at least 10 characters) is set. Everyone shares the password but signs
-in with their own name, which is recorded against every review, score and prize change in the audit log.
+Switched off until a strong `SELFIE_ADMIN_PASSWORD` is set (16+ characters mixing at least three of lower case, upper case, digits and symbols; common words are refused). Five wrong passwords lock an address out for 15 minutes, and 30 wrong passwords in an hour lock sign-in for everyone. There is no user name: one shared password
+signs in, and the audit log records every review, score and prize change under "Admin".
 
 * **Overview:** totals, entries per day (IST) and per booth, prize slots used.
 * **Entries:** search and filter, bulk approve or reject (a reason is required), and a detail panel with the full photo, participant details,

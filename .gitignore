@@ -27,9 +27,5 @@ Backend/.local-uploads/
 Backend/config/selfie-booths.backup-*.json
 !Backend/config/selfie-booths.template.csv
 
-# Selfie booth admin dashboard: kept local, never pushed
-Backend/selfiebooth/admin.js
-Backend/selfiebooth/admin-ui/
-
 # Draft design options (not used)
 Frontend/SelfieBooth/designs/

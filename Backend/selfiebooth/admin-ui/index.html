@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Find X10 Selfie Booth Contest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7; --primary-dark: #0369a1; --blue: #1d74f6; --sky: #46a3fb; --ice: #e0f2fe;
+      --grad: linear-gradient(135deg, #46a3fb 0%, #1d74f6 100%);
+      --ink: #0b1220; --ink-2: #0f1f3a; --text: #0f172a; --muted: #64748b; --line: #e2e8f0; --bg: #f4f8fc;
+      --good: #047857; --good-bg: #ecfdf5; --warn: #b45309; --warn-bg: #fffbeb; --bad: #b91c1c; --bad-bg: #fef2f2;
+      --radius: 18px; --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 30px -14px rgba(15, 23, 42, .18);
+      --font-display: 'Outfit', system-ui, sans-serif; --font-text: 'Inter', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--font-text); font-size: 15px; line-height: 1.5; color: var(--text); background: var(--bg); }
+    h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; margin: 0; color: var(--text); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: var(--primary-dark); }
+    [hidden] { display: none !important; }
+    .num { font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- buttons & inputs ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-weight: 600; font-size: .88rem; cursor: pointer; text-decoration: none; color: var(--text); transition: background .15s, border-color .15s, box-shadow .15s; white-space: nowrap; }
+    .btn:hover { border-color: #cbd5e1; background: #f8fafc; }
+    .btn:focus-visible, .input:focus-visible, select:focus-visible, textarea:focus-visible, .tab:focus-visible, .card-entry:focus-visible { outline: 3px solid rgba(29, 116, 246, .35); outline-offset: 2px; }
+    .btn-primary { border: 0; color: #fff; background: var(--grad); box-shadow: 0 8px 18px -8px rgba(29, 116, 246, .6); }
+    .btn-primary:hover { background: var(--grad); filter: brightness(1.05); }
+    .btn-good { border-color: #a7f3d0; color: var(--good); background: var(--good-bg); }
+    .btn-good:hover { background: #d1fae5; border-color: #6ee7b7; }
+    .btn-bad { border-color: #fecaca; color: var(--bad); background: var(--bad-bg); }
+    .btn-bad:hover { background: #fee2e2; border-color: #fca5a5; }
+    .btn-sm { min-height: 32px; padding: 5px 11px; font-size: .8rem; border-radius: 10px; }
+    .btn[disabled] { opacity: .55; cursor: not-allowed; }
+    .input, select, textarea { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid #d5dee9; border-radius: 12px; background: #fff; font-size: .9rem; }
+    textarea { min-height: 70px; resize: vertical; }
+    label.lbl { display: block; margin-bottom: 6px; font-size: .8rem; font-weight: 600; color: #334155; }
+    .check { display: inline-flex; align-items: center; gap: 8px; font-size: .86rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .check input { width: 17px; height: 17px; accent-color: var(--blue); }
+
+    /* ---------- pills ---------- */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .pill.pending { color: var(--warn); background: var(--warn-bg); }
+    .pill.approved { color: var(--good); background: var(--good-bg); }
+    .pill.rejected { color: var(--bad); background: var(--bad-bg); }
+    .pill.removed { color: #475569; background: #f1f5f9; }
+    .pill.flag { color: #9a3412; background: #fff7ed; }
+    .pill.flag::before { content: "!"; width: auto; height: auto; background: none; font-weight: 800; }
+    .pill.prize { color: #fff; background: var(--grad); }
+    .pill.prize::before { background: #fff; }
+
+    /* ---------- login ---------- */
+    .login { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(50% 60% at 15% 10%, rgba(70, 163, 251, .3), transparent 70%), radial-gradient(45% 60% at 90% 90%, rgba(29, 116, 246, .32), transparent 70%), linear-gradient(160deg, var(--ink), var(--ink-2)); }
+    .login-card { width: 100%; max-width: 400px; padding: 34px 28px; border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55); }
+    .login-card .brand { font-family: var(--font-display); font-weight: 600; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--primary); }
+    .login-card h1 { margin: 8px 0 4px; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.035em; }
+    .login-card p { margin: 0 0 22px; color: var(--muted); font-size: .9rem; }
+    .login-card .field { margin-bottom: 14px; }
+    .login-card .btn { width: 100%; min-height: 46px; margin-top: 6px; }
+    .form-error { margin: 10px 0 0; color: var(--bad); font-size: .85rem; font-weight: 500; }
+
+    /* ---------- shell ---------- */
+    .topbar { position: sticky; top: 0; z-index: 30; color: #fff; background: linear-gradient(160deg, var(--ink), var(--ink-2)); }
+    .topbar-in { max-width: 1320px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; gap: 16px; }
+    .topbar .title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .topbar .title span { color: #7cc4ff; font-weight: 600; }
+    .topbar .status { font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, .1); color: #bfe0ff; white-space: nowrap; }
+    .topbar .spacer { flex: 1; }
+    .topbar .who { font-size: .84rem; color: #cbd5e1; white-space: nowrap; }
+    .topbar .btn { min-height: 34px; padding: 5px 12px; font-size: .8rem; color: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .15); }
+    .tabs { max-width: 1320px; margin: 0 auto; padding: 0 12px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { position: relative; padding: 12px 14px; border: 0; background: none; color: #94a3b8; font-weight: 600; font-size: .88rem; cursor: pointer; white-space: nowrap; }
+    .tab:hover { color: #fff; }
+    .tab[aria-selected="true"] { color: #fff; }
+    .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--grad); }
+    .tab .count { margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: .7rem; background: rgba(255, 255, 255, .12); color: #fff; }
+    main { max-width: 1320px; margin: 0 auto; padding: 24px 20px 80px; }
+    .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .page-head h2 { font-size: 1.5rem; font-weight: 700; }
+    .page-head p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .panel-pad { padding: 20px; }
+    .panel h3 { font-size: 1.02rem; font-weight: 600; }
+    .panel .sub { margin: 2px 0 0; color: var(--muted); font-size: .82rem; }
+
+    /* ---------- overview ---------- */
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi { padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); text-decoration: none; color: inherit; display: block; }
+    a.kpi:hover { border-color: #bfdbfe; }
+    .kpi .k { font-size: .76rem; font-weight: 600; color: var(--muted); }
+    .kpi .v { margin-top: 4px; font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .kpi .h { margin-top: 2px; font-size: .76rem; color: var(--muted); }
+    .grid-2 { display: grid; gap: 16px; }
+    .slots { display: grid; gap: 14px; margin-top: 14px; }
+    .slot-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: .88rem; }
+    .slot-row b { font-family: var(--font-display); font-size: 1.05rem; }
+    .meter { margin-top: 6px; height: 8px; border-radius: 6px; background: #eef2f7; overflow: hidden; }
+    .meter i { display: block; height: 100%; border-radius: 6px; background: var(--grad); }
+    .chart-days { position: relative; margin-top: 18px; height: 180px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--line); }
+    .chart-days .bar { position: relative; flex: 1 1 0; min-width: 3px; max-width: 36px; height: 100%; display: flex; align-items: flex-end; cursor: default; }
+    .chart-days .bar i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--blue); min-height: 0; }
+    .chart-days .bar:hover i, .chart-days .bar:focus i { background: var(--primary-dark); }
+    .chart-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: .72rem; color: var(--muted); }
+    .chart-grid { position: absolute; inset: 0; pointer-events: none; }
+    .chart-grid span { position: absolute; left: 0; right: 0; border-top: 1px dashed #eef2f7; font-size: .66rem; color: #94a3b8; }
+    .chart-grid span em { position: absolute; right: 0; top: -15px; font-style: normal; }
+    .tooltip { position: fixed; z-index: 80; pointer-events: none; padding: 7px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-size: .78rem; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .5); white-space: nowrap; }
+    .tooltip b { font-family: var(--font-display); }
+    .booth-bars { margin-top: 16px; display: grid; gap: 12px; }
+    .bb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
+    .bb .name { font-size: .86rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bb .name small { font-weight: 400; color: var(--muted); }
+    .bb .val { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bb .track { grid-column: 1 / -1; height: 10px; border-radius: 6px; background: #eef2f7; overflow: hidden; }
+    .bb .track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--blue); }
+    .bb .detail { grid-column: 1 / -1; font-size: .74rem; color: var(--muted); }
+    .empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+    .empty b { display: block; margin-bottom: 4px; color: var(--text); font-family: var(--font-display); font-size: 1.05rem; }
+
+    /* ---------- entries ---------- */
+    .filters { display: grid; gap: 10px; padding: 14px; margin-bottom: 14px; }
+    .filters .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .filters .grow { flex: 1 1 220px; }
+    .filters select { flex: 0 1 180px; width: auto; }
+    .bulkbar { position: sticky; top: 108px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; margin-bottom: 14px; border-radius: 14px; color: #fff; background: var(--ink); box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .5); }
+    .bulkbar select { width: auto; min-height: 34px; padding: 4px 10px; color: var(--text); }
+    .bulkbar .btn { min-height: 34px; }
+    .entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .card-entry { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .card-entry:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(15, 23, 42, .3); }
+    .card-entry.selected { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+    .card-entry .ph { position: relative; aspect-ratio: 1; background: var(--ice); }
+    .card-entry .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-entry .sel { position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: rgba(255, 255, 255, .92); box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+    .card-entry .sel input { width: 17px; height: 17px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+    .card-entry .badges { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .card-entry .badges .pill { box-shadow: 0 2px 6px rgba(0, 0, 0, .12); }
+    .card-entry .body { padding: 10px 12px 12px; display: grid; gap: 2px; }
+    .card-entry .id { font-family: var(--font-display); font-size: .78rem; font-weight: 600; color: var(--primary-dark); }
+    .card-entry .nm { font-weight: 600; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-entry .meta { font-size: .76rem; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+    .card-entry .score { font-family: var(--font-display); font-weight: 700; color: var(--text); }
+    .pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 20px; font-size: .88rem; }
+
+    /* ---------- tables ---------- */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    th { text-align: left; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover td { background: #f8fbff; }
+    td .thumb { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: var(--ice); display: block; }
+    .rank { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--primary-dark); }
+
+    /* ---------- winners ---------- */
+    .slot-list { display: grid; gap: 10px; margin-top: 14px; }
+    .slot { display: grid; grid-template-columns: 30px 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; }
+    .slot.empty-slot { grid-template-columns: 30px 1fr; border-style: dashed; color: var(--muted); font-size: .86rem; }
+    .slot .n { font-family: var(--font-display); font-weight: 800; color: var(--primary-dark); text-align: center; }
+    .slot img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--ice); }
+    .slot .who { min-width: 0; }
+    .slot .who b { display: block; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot .who span { font-size: .76rem; color: var(--muted); }
+    .slot select { width: auto; min-height: 32px; padding: 3px 8px; font-size: .8rem; }
+
+    /* ---------- booths ---------- */
+    .booths { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .booth { padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .booth > * { min-width: 0; }
+    .booth .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .booth h3 { font-size: 1rem; }
+    .booth .qr { width: 150px; height: 150px; justify-self: center; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .booth .url { display: flex; gap: 6px; align-items: center; padding: 6px 6px 6px 10px; border-radius: 10px; background: var(--bg); font-size: .76rem; color: var(--primary-dark); }
+    .booth .url span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .booth .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ---------- drawer ---------- */
+    .scrim { position: fixed; inset: 0; z-index: 50; background: rgba(11, 18, 32, .45); backdrop-filter: blur(2px); opacity: 0; transition: opacity .25s; }
+    .scrim.open { opacity: 1; }
+    .drawer { position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; width: min(760px, 100%); display: flex; flex-direction: column; background: var(--bg); box-shadow: -20px 0 50px -20px rgba(0, 0, 0, .4); transform: translateX(100%); transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+    .drawer.open { transform: none; }
+    .drawer-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--line); }
+    .drawer-head h2 { font-size: 1.1rem; }
+    .drawer-head .spacer { flex: 1; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .drawer-body > * { flex-shrink: 0; }
+    .photo-box { overflow: hidden; border-radius: 16px; background: var(--ink); text-align: center; line-height: 0; }
+    .photo-box img { display: inline-block; max-width: 100%; max-height: 62vh; object-fit: contain; }
+    .dl { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px 14px; font-size: .86rem; }
+    .dl dt { color: var(--muted); }
+    .dl dd { margin: 0; overflow-wrap: anywhere; }
+    .sec-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .dup-list { display: flex; gap: 10px; flex-wrap: wrap; }
+    .dup { width: 120px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; cursor: pointer; text-align: left; padding: 0; }
+    .dup img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--ice); }
+    .dup span { display: block; padding: 6px 8px; font-size: .72rem; }
+    .crit { display: grid; grid-template-columns: minmax(0, 1fr) 54px; gap: 4px 12px; align-items: center; margin-bottom: 12px; }
+    .crit label { font-size: .86rem; font-weight: 600; }
+    .crit label small { color: var(--muted); font-weight: 500; }
+    .crit output { font-family: var(--font-display); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .crit input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--blue); }
+    .score-total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px; border-radius: 12px; background: var(--ice); font-size: .88rem; }
+    .score-total b { font-family: var(--font-display); font-size: 1.4rem; color: var(--primary-dark); }
+    .row-gap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .audit { display: grid; gap: 8px; font-size: .8rem; }
+    .audit li { list-style: none; display: grid; grid-template-columns: 140px 1fr; gap: 10px; }
+    .audit time { color: var(--muted); font-variant-numeric: tabular-nums; }
+    ul.audit { margin: 0; padding: 0; }
+    .note { padding: 10px 12px; border-radius: 12px; font-size: .84rem; background: var(--warn-bg); color: #78350f; }
+
+    /* ---------- toast ---------- */
+    .toasts { position: fixed; z-index: 90; left: 50%; bottom: 20px; transform: translateX(-50%); display: grid; gap: 8px; width: min(420px, calc(100% - 32px)); }
+    .toast { padding: 12px 16px; border-radius: 14px; color: #fff; background: var(--ink); font-size: .88rem; box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .5); animation: toastIn .35s cubic-bezier(.16, 1, .3, 1); }
+    .toast.err { background: #7f1d1d; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } }
+    .loading { padding: 50px; text-align: center; color: var(--muted); }
+
+    @media (min-width: 720px) {
+      .kpis { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1080px) {
+      .kpis { grid-template-columns: repeat(6, 1fr); }
+      .grid-2 { grid-template-columns: 1.4fr 1fr; }
+      .grid-2.even { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar .who, .topbar .status { display: none; }
+      .dl { grid-template-columns: 1fr; gap: 2px; }
+      .dl dd { margin-bottom: 8px; }
+      .audit li { grid-template-columns: 1fr; gap: 0; }
+      .bulkbar { top: 104px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+
+<!-- ======================= Sign in ======================= -->
+<div class="login" id="viewLogin" hidden>
+  <form class="login-card" id="loginForm" novalidate>
+    <span class="brand">OPPO &times; MakeMyTrip</span>
+    <h1>Selfie Booth Admin</h1>
+    <p>Enter the admin password to review entries, score photos and manage winners.</p>
+    <div class="field">
+      <label class="lbl" for="loginPassword">Password</label>
+      <input class="input" id="loginPassword" type="password" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary" type="submit" id="loginBtn">Sign in</button>
+    <p class="form-error" id="loginError" role="alert" hidden></p>
+  </form>
+</div>
+
+<!-- ======================= App ======================= -->
+<div id="viewApp" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <span class="title">Find X10 Selfie Booth <span>Admin</span></span>
+      <span class="status" id="campaignStatus"></span>
+      <span class="spacer"></span>
+      <span class="who" id="whoAmI"></span>
+      <button class="btn" id="logoutBtn" type="button">Sign out</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+      <button class="tab" role="tab" data-tab="entries" aria-selected="false">Entries <span class="count" id="pendingCount" hidden></span></button>
+      <button class="tab" role="tab" data-tab="leaderboard" aria-selected="false">Leaderboard</button>
+      <button class="tab" role="tab" data-tab="winners" aria-selected="false">Winners</button>
+      <button class="tab" role="tab" data-tab="booths" aria-selected="false">Booths &amp; QR codes</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Overview -->
+    <section data-view="overview">
+      <div class="page-head">
+        <div><h2>Overview</h2><p id="overviewSub">Live numbers across all booths.</p></div>
+        <button class="btn btn-sm" type="button" data-refresh>Refresh</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid-2">
+        <div class="panel panel-pad">
+          <h3>Entries per day</h3>
+          <p class="sub">India Standard Time. Hover a bar for the exact count.</p>
+          <div id="dayChart"></div>
+        </div>
+        <div class="panel panel-pad">
+          <h3>Prize slots</h3>
+          <p class="sub">Assigned prizes, excluding forfeited ones.</p>
+          <div class="slots" id="slotMeters"></div>
+          <div style="margin-top:18px"><button class="btn btn-sm" type="button" data-go="winners">Manage winners</button></div>
+        </div>
+      </div>
+      <div class="panel panel-pad" style="margin-top:16px">
+        <h3>Entries by booth</h3>
+        <p class="sub">Sorted by total entries.</p>
+        <div class="booth-bars" id="boothBars"></div>
+      </div>
+    </section>
+
+    <!-- Entries -->
+    <section data-view="entries" hidden>
+      <div class="page-head">
+        <div><h2>Entries</h2><p id="entriesSub">&nbsp;</p></div>
+        <a class="btn btn-sm" id="exportEntries" href="#" download>Export CSV</a>
+      </div>
+      <div class="panel filters">
+        <div class="row">
+          <label class="sr-only" for="fSearch">Search</label>
+          <input class="input grow" id="fSearch" type="search" placeholder="Search entry ID, name, mobile or email">
+          <label class="sr-only" for="fBooth">Booth</label>
+          <select id="fBooth"><option value="">All booths</option></select>
+          <label class="sr-only" for="fStatus">Status</label>
+          <select id="fStatus">
+            <option value="">All statuses</option>
+            <option value="pending">Pending review</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <label class="sr-only" for="fSort">Sort</label>
+          <select id="fSort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="score">Highest score</option>
+            <option value="booth">By booth</option>
+          </select>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="fFlagged"> Possible duplicates only</label>
+          <label class="check"><input type="checkbox" id="fDeleted"> Include removed entries</label>
+        </div>
+      </div>
+      <div class="bulkbar" id="bulkBar" hidden>
+        <b id="bulkCount">0 selected</b>
+        <button class="btn btn-sm btn-good" type="button" id="bulkApprove">Approve</button>
+        <label class="sr-only" for="bulkReason">Reject reason</label>
+        <select id="bulkReason"><option value="">Reject with reason…</option></select>
+        <button class="btn btn-sm btn-bad" type="button" id="bulkReject">Reject</button>
+        <span style="flex:1"></span>
+        <button class="btn btn-sm" type="button" id="bulkClear">Clear selection</button>
+      </div>
+      <div id="entriesGrid" class="entries-grid"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section data-view="leaderboard" hidden>
+      <div class="page-head">
+        <div><h2>Leaderboard</h2><p id="lbSub">Approved entries ranked by average judges' score.</p></div>
+        <button class="btn btn-sm" type="button" data-refresh>Refresh</button>
+      </div>
+      <div class="panel"><div class="table-wrap" id="leaderboard"></div></div>
+    </section>
+
+    <!-- Winners -->
+    <section data-view="winners" hidden>
+      <div class="page-head">
+        <div><h2>Winners</h2><p>Assign prizes from an entry's detail panel. Each person can win only one prize across the contest.</p></div>
+        <a class="btn btn-sm" href="/api/selfiebooth/admin/export/winners.csv" download>Export winners CSV</a>
+      </div>
+      <div class="grid-2 even" id="winners"></div>
+    </section>
+
+    <!-- Booths -->
+    <section data-view="booths" hidden>
+      <div class="page-head">
+        <div><h2>Booths &amp; QR codes</h2><p id="boothsSub">Each booth has its own link. The QR code on the booth standee opens it.</p></div>
+        <a class="btn btn-primary btn-sm" href="/api/selfiebooth/admin/booths/print" target="_blank" rel="noopener">Print all QR posters</a>
+      </div>
+      <div class="booths" id="booths"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ======================= Entry drawer ======================= -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Entry</h2>
+    <span id="drawerStatus"></span>
+    <span class="spacer"></span>
+    <button class="btn btn-sm" type="button" id="drawerPrev" aria-label="Previous entry"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="btn btn-sm" type="button" id="drawerNext" aria-label="Next entry"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button class="btn btn-sm" type="button" id="drawerClose">Close</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tooltip" id="tooltip" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = '/api/selfiebooth/admin';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = {
+    me: null, tab: 'overview', stats: null,
+    filters: { q: '', booth: '', status: '', sort: 'newest', flagged: false, deleted: false },
+    page: 1, pageSize: 24, total: 0, items: [], selected: new Set(),
+    drawerId: null, drawerList: []
+  };
+
+  // ------------------------------------------------------------------ utils
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    var init = { method: opts.method || 'GET', credentials: 'same-origin', headers: { 'X-FX10-Admin': '1' } };
+    if (opts.body !== undefined) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opts.body); }
+    return fetch(API + path, init).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.status === 401 && path !== '/login') { showLogin(); }
+        if (!res.ok) { var e = new Error(data.message || 'Something went wrong.'); e.status = res.status; e.data = data; throw e; }
+        return data;
+      });
+    });
+  }
+  function toast(msg, isErr) {
+    var t = document.createElement('div');
+    t.className = 'toast' + (isErr ? ' err' : '');
+    t.textContent = msg;
+    $('toasts').appendChild(t);
+    setTimeout(function () { t.remove(); }, isErr ? 6000 : 3200);
+  }
+  function fail(err) { toast(err.message || 'Something went wrong.', true); }
+  function fmtNum(n) { return Number(n || 0).toLocaleString('en-IN'); }
+  function fmtTime(d) {
+    if (!d) return '';
+    return new Date(d).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+  function fmtDay(iso) { return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short' }); }
+  var STATUS_LABEL = { pending: 'Pending', approved: 'Approved', rejected: 'Rejected' };
+  var PRIZE_LABEL = { phone: 'Find X10', voucher: 'Voucher' };
+  function statusPill(e) {
+    if (e.isDeleted) return '<span class="pill removed">Removed</span>';
+    return '<span class="pill ' + esc(e.status) + '">' + esc(STATUS_LABEL[e.status] || e.status) + '</span>';
+  }
+  function prizePill(p) {
+    if (!p || !p.type || p.stage === 'forfeited') return '';
+    return '<span class="pill prize">' + esc(PRIZE_LABEL[p.type]) + '</span>';
+  }
+  function scoreText(e) { return e.finalScore == null ? '<span class="muted">Not scored</span>' : '<span class="score">' + e.finalScore.toFixed(1) + '</span>'; }
+
+  // ------------------------------------------------------------------ auth
+  function showLogin() {
+    $('viewApp').hidden = true; $('viewLogin').hidden = false; closeDrawer();
+    setTimeout(function () { $('loginPassword').focus(); }, 30);
+  }
+  $('loginForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    $('loginError').hidden = true;
+    $('loginBtn').disabled = true;
+    api('/login', { method: 'POST', body: { password: $('loginPassword').value } })
+      .then(function () { $('loginPassword').value = ''; boot(); })
+      .catch(function (err) { $('loginError').textContent = err.message; $('loginError').hidden = false; })
+      .then(function () { $('loginBtn').disabled = false; });
+  });
+  $('logoutBtn').addEventListener('click', function () {
+    api('/logout', { method: 'POST' }).catch(function () {}).then(showLogin);
+  });
+
+  // ------------------------------------------------------------------ tabs
+  function setTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === tab)); });
+    document.querySelectorAll('[data-view]').forEach(function (v) { v.hidden = v.dataset.view !== tab; });
+    if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
+    load(tab);
+  }
+  function load(tab) {
+    if (tab === 'overview') return loadStats();
+    if (tab === 'entries') return loadEntries();
+    if (tab === 'leaderboard') return loadLeaderboard();
+    if (tab === 'winners') return loadWinners();
+    if (tab === 'booths') return loadBooths();
+  }
+  document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { setTab(t.dataset.tab); }); });
+  document.addEventListener('click', function (ev) {
+    var go = ev.target.closest('[data-go]');
+    if (go) { ev.preventDefault(); if (go.dataset.filter) applyQuickFilter(go.dataset.filter); setTab(go.dataset.go); }
+    if (ev.target.closest('[data-refresh]')) load(state.tab);
+  });
+
+  // ------------------------------------------------------------------ overview
+  function loadStats() {
+    return api('/stats').then(function (s) {
+      state.stats = s;
+      var t = s.totals;
+      $('pendingCount').textContent = fmtNum(t.pending);
+      $('pendingCount').hidden = !t.pending;
+      var kpi = function (label, value, hint, go, filter) {
+        var tag = go ? 'a href="#entries" data-go="' + go + '" data-filter="' + (filter || '') + '"' : 'div';
+        return '<' + tag + ' class="kpi"><div class="k">' + label + '</div><div class="v">' + fmtNum(value) + '</div><div class="h">' + hint + '</div></' + (go ? 'a' : 'div') + '>';
+      };
+      $('kpis').innerHTML =
+        kpi('Total entries', t.entries, 'across all booths', 'entries', 'all') +
+        kpi('Participants', t.participants, 'unique mobile numbers') +
+        kpi('Pending review', t.pending, 'waiting for a decision', 'entries', 'pending') +
+        kpi('Approved', t.approved, fmtNum(t.approvedUnscored) + ' still to score', 'entries', 'approved') +
+        kpi('Rejected', t.rejected, 'not eligible', 'entries', 'rejected') +
+        kpi('Possible duplicates', t.flagged, 'same or similar photo', 'entries', 'flagged');
+
+      var meter = function (label, p) {
+        var pct = p.slots ? Math.min(100, (p.used / p.slots) * 100) : 0;
+        return '<div><div class="slot-row"><span>' + label + '</span><span><b class="num">' + p.used + '</b> <span class="muted">of ' + p.slots + ' assigned</span></span></div>' +
+          '<div class="meter" role="meter" aria-valuemin="0" aria-valuemax="' + p.slots + '" aria-valuenow="' + p.used + '" aria-label="' + label + '"><i style="width:' + pct + '%"></i></div></div>';
+      };
+      $('slotMeters').innerHTML = meter('OPPO Find X10 smartphones', s.prizes.phone) + meter('MakeMyTrip vouchers (Rs 5,000)', s.prizes.voucher);
+      renderDayChart(s.byDay);
+      renderBoothBars(s.byBooth);
+    }).catch(fail);
+  }
+
+  function niceMax(v) {
+    if (v <= 5) return 5;
+    var p = Math.pow(10, Math.floor(Math.log10(v))); var n = v / p;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
+  }
+  function renderDayChart(days) {
+    if (!days.length) { $('dayChart').innerHTML = '<div class="empty"><b>No entries yet</b>Entries will appear here as people submit photos.</div>'; return; }
+    var max = niceMax(Math.max.apply(null, days.map(function (d) { return d.count; })));
+    var grid = '<div class="chart-grid" aria-hidden="true">' + [1, 0.5].map(function (f) { return '<span style="top:' + ((1 - f) * 100) + '%"><em>' + fmtNum(max * f) + '</em></span>'; }).join('') + '</div>';
+    var bars = days.map(function (d) {
+      var h = d.count ? Math.max(2, (d.count / max) * 100) : 0;
+      return '<div class="bar" tabindex="0" data-tip="<b>' + fmtNum(d.count) + '</b> entries · ' + esc(fmtDay(d.date)) + '" aria-label="' + esc(fmtDay(d.date)) + ': ' + d.count + ' entries"><i style="height:' + h + '%"></i></div>';
+    }).join('');
+    $('dayChart').innerHTML = '<div class="chart-days">' + grid + bars + '</div>' +
+      '<div class="chart-axis"><span>' + esc(fmtDay(days[0].date)) + '</span><span>' + esc(fmtDay(days[days.length - 1].date)) + '</span></div>';
+  }
+  function renderBoothBars(rows) {
+    var max = Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.total; })));
+    $('boothBars').innerHTML = rows.map(function (r) {
+      return '<div class="bb"><span class="name">' + esc(r.name) + ' <small>' + esc(r.city) + '</small></span><span class="val">' + fmtNum(r.total) + '</span>' +
+        '<div class="track"><i style="width:' + (r.total / max) * 100 + '%"></i></div>' +
+        '<span class="detail">' + fmtNum(r.approved) + ' approved · ' + fmtNum(r.pending) + ' pending · ' + fmtNum(r.rejected) + ' rejected</span></div>';
+    }).join('');
+  }
+
+  // chart tooltip
+  var tip = $('tooltip');
+  function showTip(el) {
+    tip.innerHTML = el.dataset.tip; tip.hidden = false;
+    var r = el.getBoundingClientRect(); var tr = tip.getBoundingClientRect();
+    tip.style.left = Math.min(window.innerWidth - tr.width - 8, Math.max(8, r.left + r.width / 2 - tr.width / 2)) + 'px';
+    tip.style.top = Math.max(8, r.top - tr.height - 8) + 'px';
+  }
+  document.addEventListener('mouseover', function (ev) { var b = ev.target.closest('[data-tip]'); if (b) showTip(b); });
+  document.addEventListener('mouseout', function (ev) { if (ev.target.closest('[data-tip]')) tip.hidden = true; });
+  document.addEventListener('focusin', function (ev) { var b = ev.target.closest('[data-tip]'); if (b) showTip(b); });
+  document.addEventListener('focusout', function () { tip.hidden = true; });
+
+  // ------------------------------------------------------------------ entries
+  function applyQuickFilter(f) {
+    state.filters = { q: '', booth: '', status: '', sort: 'newest', flagged: false, deleted: false };
+    if (f === 'pending' || f === 'approved' || f === 'rejected') state.filters.status = f;
+    if (f === 'flagged') state.filters.flagged = true;
+    state.page = 1;
+    syncFilterInputs();
+  }
+  function syncFilterInputs() {
+    $('fSearch').value = state.filters.q; $('fBooth').value = state.filters.booth; $('fStatus').value = state.filters.status;
+    $('fSort').value = state.filters.sort; $('fFlagged').checked = state.filters.flagged; $('fDeleted').checked = state.filters.deleted;
+  }
+  function queryString(extra) {
+    var f = state.filters; var p = new URLSearchParams();
+    if (f.q) p.set('q', f.q);
+    if (f.booth) p.set('booth', f.booth);
+    if (f.status) p.set('status', f.status);
+    if (f.flagged) p.set('flagged', '1');
+    if (f.deleted) p.set('deleted', '1');
+    p.set('sort', f.sort);
+    Object.keys(extra || {}).forEach(function (k) { p.set(k, extra[k]); });
+    return p.toString();
+  }
+  var searchTimer;
+  $('fSearch').addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { state.filters.q = $('fSearch').value.trim(); state.page = 1; loadEntries(); }, 300);
+  });
+  [['fBooth', 'booth'], ['fStatus', 'status'], ['fSort', 'sort']].forEach(function (pair) {
+    $(pair[0]).addEventListener('change', function () { state.filters[pair[1]] = $(pair[0]).value; state.page = 1; loadEntries(); });
+  });
+  [['fFlagged', 'flagged'], ['fDeleted', 'deleted']].forEach(function (pair) {
+    $(pair[0]).addEventListener('change', function () { state.filters[pair[1]] = $(pair[0]).checked; state.page = 1; loadEntries(); });
+  });
+
+  function loadEntries() {
+    $('exportEntries').href = API + '/export/entries.csv?' + queryString();
+    $('entriesGrid').innerHTML = '<div class="loading" style="grid-column:1/-1">Loading entries…</div>';
+    return api('/entries?' + queryString({ page: state.page, pageSize: state.pageSize })).then(function (d) {
+      state.items = d.items; state.total = d.total;
+      $('entriesSub').textContent = fmtNum(d.total) + (d.total === 1 ? ' entry' : ' entries') + ' match these filters.';
+      renderEntries();
+    }).catch(fail);
+  }
+  function renderEntries() {
+    var grid = $('entriesGrid');
+    if (!state.items.length) {
+      grid.innerHTML = '<div class="panel empty" style="grid-column:1/-1"><b>No entries found</b>Try clearing a filter or search.</div>';
+    } else {
+      grid.innerHTML = state.items.map(function (e) {
+        var sel = state.selected.has(e.entryId);
+        return '<article class="card-entry' + (sel ? ' selected' : '') + '" tabindex="0" data-entry="' + esc(e.entryId) + '" aria-label="' + esc(e.entryId + ', ' + e.fullName) + '">' +
+          '<div class="ph"><img src="' + esc(e.urls.thumb || '') + '" alt="" loading="lazy">' +
+          '<label class="sel" title="Select"><input type="checkbox" data-select="' + esc(e.entryId) + '"' + (sel ? ' checked' : '') + (e.isDeleted ? ' disabled' : '') + ' aria-label="Select ' + esc(e.entryId) + '"></label>' +
+          '<div class="badges">' + statusPill(e) + (e.flags ? '<span class="pill flag">Duplicate?</span>' : '') + prizePill(e.prize) + '</div></div>' +
+          '<div class="body"><span class="id">' + esc(e.entryId) + '</span><span class="nm">' + esc(e.fullName) + '</span>' +
+          '<span class="meta"><span>' + esc(e.booth.city) + ' · ' + esc(fmtTime(e.submittedAt)) + '</span>' + scoreText(e) + '</span></div></article>';
+      }).join('');
+    }
+    var pages = Math.max(1, Math.ceil(state.total / state.pageSize));
+    $('pager').innerHTML = state.total > state.pageSize
+      ? '<button class="btn btn-sm" type="button" data-page="' + (state.page - 1) + '"' + (state.page <= 1 ? ' disabled' : '') + '>Previous</button>' +
+        '<span class="num">Page ' + state.page + ' of ' + pages + '</span>' +
+        '<button class="btn btn-sm" type="button" data-page="' + (state.page + 1) + '"' + (state.page >= pages ? ' disabled' : '') + '>Next</button>'
+      : '';
+    updateBulkBar();
+  }
+  $('pager').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-page]'); if (!b || b.disabled) return;
+    state.page = Number(b.dataset.page); loadEntries(); window.scrollTo({ top: 0 });
+  });
+  $('entriesGrid').addEventListener('click', function (ev) {
+    var box = ev.target.closest('[data-select]');
+    if (box) {
+      ev.stopPropagation();
+      if (box.checked) state.selected.add(box.dataset.select); else state.selected.delete(box.dataset.select);
+      box.closest('.card-entry').classList.toggle('selected', box.checked);
+      updateBulkBar();
+      return;
+    }
+    if (ev.target.closest('.sel')) return;
+    var card = ev.target.closest('[data-entry]');
+    if (card) openDrawer(card.dataset.entry, state.items.map(function (e) { return e.entryId; }));
+  });
+  $('entriesGrid').addEventListener('keydown', function (ev) {
+    var card = ev.target.closest('[data-entry]');
+    if (card && ev.target === card && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openDrawer(card.dataset.entry, state.items.map(function (e) { return e.entryId; })); }
+  });
+
+  function updateBulkBar() {
+    var n = state.selected.size;
+    $('bulkBar').hidden = n === 0;
+    $('bulkCount').textContent = n + ' selected';
+  }
+  $('bulkClear').addEventListener('click', function () { state.selected.clear(); renderEntries(); });
+  function bulk(status, reason) {
+    var ids = Array.from(state.selected);
+    api('/entries/bulk-moderate', { method: 'POST', body: { entryIds: ids, status: status, reason: reason } }).then(function (d) {
+      toast(d.updated + (d.updated === 1 ? ' entry ' : ' entries ') + (status === 'approved' ? 'approved.' : 'rejected.'));
+      state.selected.clear(); loadEntries(); refreshCounts();
+    }).catch(fail);
+  }
+  $('bulkApprove').addEventListener('click', function () { bulk('approved'); });
+  $('bulkReject').addEventListener('click', function () {
+    if (!$('bulkReason').value) { toast('Choose a reason for rejecting first.', true); $('bulkReason').focus(); return; }
+    bulk('rejected', $('bulkReason').value);
+  });
+  function refreshCounts() { api('/stats').then(function (s) { state.stats = s; $('pendingCount').textContent = fmtNum(s.totals.pending); $('pendingCount').hidden = !s.totals.pending; }).catch(function () {}); }
+
+  // ------------------------------------------------------------------ drawer
+  var lastFocus = null;
+  function openDrawer(entryId, list) {
+    state.drawerId = entryId;
+    if (list) state.drawerList = list;
+    lastFocus = document.activeElement;
+    $('scrim').hidden = false; $('drawer').hidden = false;
+    requestAnimationFrame(function () { $('scrim').classList.add('open'); $('drawer').classList.add('open'); });
+    document.body.style.overflow = 'hidden';
+    renderDrawer();
+  }
+  function closeDrawer() {
+    if ($('drawer').hidden) return;
+    $('scrim').classList.remove('open'); $('drawer').classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function () { $('scrim').hidden = true; $('drawer').hidden = true; }, 300);
+    state.drawerId = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $('drawerClose').addEventListener('click', closeDrawer);
+  $('scrim').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (ev) {
+    if ($('drawer').hidden) return;
+    if (ev.key === 'Escape') closeDrawer();
+    var typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+    if (!typing && ev.key === 'ArrowRight') step(1);
+    if (!typing && ev.key === 'ArrowLeft') step(-1);
+  });
+  function step(dir) {
+    var i = state.drawerList.indexOf(state.drawerId);
+    if (i < 0) return;
+    var next = state.drawerList[i + dir];
+    if (next) { state.drawerId = next; renderDrawer(); }
+  }
+  $('drawerPrev').addEventListener('click', function () { step(-1); });
+  $('drawerNext').addEventListener('click', function () { step(1); });
+
+  function renderDrawer() {
+    var id = state.drawerId;
+    var i = state.drawerList.indexOf(id);
+    $('drawerPrev').disabled = i <= 0; $('drawerNext').disabled = i < 0 || i >= state.drawerList.length - 1;
+    $('drawerTitle').textContent = id;
+    $('drawerStatus').innerHTML = '';
+    $('drawerBody').innerHTML = '<div class="loading">Loading…</div>';
+    api('/entries/' + encodeURIComponent(id)).then(function (d) {
+      if (state.drawerId !== id) return;
+      drawEntry(d);
+      $('drawerClose').focus({ preventScroll: true });
+    }).catch(function (err) { $('drawerBody').innerHTML = '<div class="empty"><b>Could not load this entry</b>' + esc(err.message) + '</div>'; });
+  }
+
+  function drawEntry(d) {
+    var e = d.entry; var me = state.me;
+    $('drawerStatus').innerHTML = statusPill(e) + ' ' + prizePill(e.prize);
+    var h = '';
+
+    h += '<div class="photo-box"><img src="' + esc(e.urls.display) + '" alt="Entry photo ' + esc(e.entryId) + '"></div>';
+    h += '<div class="row-gap" style="justify-content:space-between"><span class="muted" style="font-size:.8rem">' + e.photo.width + ' × ' + e.photo.height + ' px · ' + (e.photo.bytes / 1048576).toFixed(1) + ' MB ' + esc((e.photo.mime || '').replace('image/', '').toUpperCase()) + '</span>' +
+      '<a class="btn btn-sm" href="' + esc(e.urls.original) + '" target="_blank" rel="noopener">Open original</a></div>';
+
+    if (e.isDeleted) h += '<div class="note"><b>Removed</b> by ' + esc(e.removed && e.removed.by) + ' on ' + esc(fmtTime(e.removed && e.removed.at)) + ': ' + esc(e.removed && e.removed.reason) + '</div>';
+
+    // details
+    h += '<div class="panel panel-pad"><h3 style="margin-bottom:12px">Participant</h3><dl class="dl">' +
+      '<dt>Name</dt><dd>' + esc(e.fullName) + '</dd>' +
+      '<dt>Mobile</dt><dd>' + esc(e.mobile) + (e.mobileVerified ? ' <span class="pill approved">Verified</span>' : '') + '</dd>' +
+      '<dt>Email</dt><dd>' + esc(e.email) + '</dd>' +
+      '<dt>Booth</dt><dd>' + esc(e.booth.name) + ', ' + esc(e.booth.city) + ' <span class="muted">(' + esc(e.booth.boothId) + ')</span></dd>' +
+      '<dt>Submitted</dt><dd>' + esc(e.submittedAtIST) + ' IST</dd>' +
+      '<dt>Caption</dt><dd>' + (e.caption ? esc(e.caption) : '<span class="muted">None</span>') + '</dd>' +
+      '<dt>Consents</dt><dd>Age 18+, photo rights, terms &amp; privacy (' + esc(e.consents.termsPrivacy.termsVersion) + ')</dd>' +
+      '<dt>Marketing</dt><dd>' + (e.marketingOptIn && e.marketingOptIn.value ? 'Opted in' : 'Not opted in') + '</dd>' +
+      '</dl></div>';
+
+    // duplicates
+    if (d.duplicates.length) {
+      h += '<div class="panel panel-pad"><div class="sec-title"><h3>Possible duplicates</h3><span class="pill flag">' + d.duplicates.length + '</span></div>' +
+        '<p class="sub" style="margin:-6px 0 12px">Exact = the same file. Similar = a near-identical image. Compare before deciding; nothing is rejected automatically.</p><div class="dup-list">' +
+        d.duplicates.map(function (r) {
+          return '<button class="dup" type="button" data-open="' + esc(r.entryId) + '"><img src="' + esc(r.urls.thumb) + '" alt=""><span><b>' + esc(r.type === 'exact' ? 'Exact' : 'Similar') + '</b> · ' + esc(r.entryId) + '<br>' + esc(r.fullName) + '</span></button>';
+        }).join('') + '</div></div>';
+    }
+    if (d.sameParticipant.length) {
+      h += '<div class="panel panel-pad"><h3>Other entries by this participant</h3><p class="sub" style="margin-bottom:10px">One entry per booth is allowed. Only one prize per person.</p>' +
+        d.sameParticipant.map(function (r) {
+          return '<div class="row-gap" style="margin-top:6px"><button class="btn btn-sm" type="button" data-open="' + esc(r.entryId) + '">' + esc(r.entryId) + '</button><span class="muted" style="font-size:.82rem">' + esc(r.booth.city) + '</span>' + statusPill(r) + prizePill(r.prize) + '</div>';
+        }).join('') + '</div>';
+    }
+
+    // review
+    if (!e.isDeleted) {
+      var reasons = me.rejectReasons.map(function (r) { return '<option' + (e.moderation.reason === r ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('');
+      h += '<div class="panel panel-pad"><div class="sec-title"><h3>Review</h3>' +
+        (e.moderation.by ? '<span class="muted" style="font-size:.78rem">Last: ' + esc(e.moderation.by) + ', ' + esc(fmtTime(e.moderation.at)) + '</span>' : '') + '</div>' +
+        '<div class="row-gap"><button class="btn btn-good" type="button" data-moderate="approved"' + (e.status === 'approved' ? ' disabled' : '') + '>Approve</button>' +
+        (e.status !== 'pending' ? '<button class="btn" type="button" data-moderate="pending">Move back to pending</button>' : '') + '</div>' +
+        '<div style="margin-top:14px;display:grid;gap:8px"><label class="lbl" for="rejReason">Reject reason</label><select id="rejReason"><option value="">Choose a reason…</option>' + reasons + '</select>' +
+        '<label class="lbl" for="rejNote">Note (optional)</label><input class="input" id="rejNote" maxlength="300" value="' + esc(e.moderation.note || '') + '">' +
+        '<div><button class="btn btn-bad" type="button" data-moderate="rejected">Reject</button></div></div></div>';
+    }
+
+    // scoring
+    if (e.status === 'approved' && !e.isDeleted) {
+      var mine = e.myScore || {};
+      h += '<div class="panel panel-pad"><div class="sec-title"><h3>Your score</h3><span class="muted" style="font-size:.78rem">Average of ' + e.scores.length + ' judge(s): <b class="num">' + (e.finalScore == null ? '–' : e.finalScore.toFixed(1)) + '</b>/100</span></div>' +
+        me.criteria.map(function (c) {
+          var v = mine[c.key] != null ? mine[c.key] : 5;
+          return '<div class="crit"><label for="sc_' + c.key + '">' + esc(c.label) + ' <small>' + c.weight + '%</small></label><output id="out_' + c.key + '" class="num">' + v + '</output>' +
+            '<input type="range" id="sc_' + c.key + '" data-crit="' + c.key + '" min="0" max="10" step="0.5" value="' + v + '"></div>';
+        }).join('') +
+        '<div class="score-total"><span>Weighted score</span><b id="scoreTotal" class="num">–</b></div>' +
+        '<div style="margin-top:12px"><button class="btn btn-primary" type="button" id="saveScore">' + (e.myScore ? 'Update my score' : 'Save my score') + '</button></div>';
+      if (e.scores.length) {
+        h += '<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Judge</th>' + me.criteria.map(function (c) { return '<th>' + esc(c.label.split(' ')[0]) + '</th>'; }).join('') + '<th>Score</th></tr></thead><tbody>' +
+          e.scores.map(function (s) { return '<tr><td>' + esc(s.by) + '</td>' + me.criteria.map(function (c) { return '<td class="num">' + s[c.key] + '</td>'; }).join('') + '<td class="num"><b>' + s.weighted.toFixed(1) + '</b></td></tr>'; }).join('') +
+          '</tbody></table></div>';
+      }
+      h += '</div>';
+
+      // prize
+      var p = e.prize || {};
+      h += '<div class="panel panel-pad"><h3 style="margin-bottom:12px">Prize</h3><div class="row-gap" style="align-items:flex-end">' +
+        '<div style="flex:1 1 160px"><label class="lbl" for="prizeType">Prize</label><select id="prizeType"><option value="">No prize</option><option value="phone"' + (p.type === 'phone' ? ' selected' : '') + '>OPPO Find X10</option><option value="voucher"' + (p.type === 'voucher' ? ' selected' : '') + '>MakeMyTrip voucher Rs 5,000</option></select></div>' +
+        '<div style="flex:1 1 140px"><label class="lbl" for="prizeStage">Stage</label><select id="prizeStage">' + me.prizeStages.map(function (s) { return '<option value="' + s + '"' + (p.stage === s ? ' selected' : '') + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>'; }).join('') + '</select></div></div>' +
+        '<label class="lbl" for="prizeNotes" style="margin-top:10px">Notes</label><input class="input" id="prizeNotes" maxlength="300" placeholder="e.g. called on 3 Feb, ID checked" value="' + esc(p.notes || '') + '">' +
+        '<div style="margin-top:12px"><button class="btn btn-primary" type="button" id="savePrize">Save prize</button></div></div>';
+    } else if (!e.isDeleted && e.status !== 'approved') {
+      h += '<div class="note">Approve this entry to score it or assign a prize.</div>';
+    }
+
+    // remove / restore
+    h += '<div class="panel panel-pad"><h3 style="margin-bottom:6px">' + (e.isDeleted ? 'Restore entry' : 'Remove entry') + '</h3>' +
+      (e.isDeleted
+        ? '<p class="sub" style="margin-bottom:10px">Brings the entry back to the list with its previous review status.</p><button class="btn" type="button" id="restoreBtn">Restore entry</button>'
+        : '<p class="sub" style="margin-bottom:10px">Hides the entry from lists and stats, for example when a participant asks for their entry to be withdrawn. The record and photo stay for the audit trail.</p>' +
+          '<div class="row-gap"><label class="sr-only" for="removeReason">Reason</label><input class="input" id="removeReason" style="flex:1 1 220px" maxlength="300" placeholder="Reason for removing"><button class="btn btn-bad" type="button" id="removeBtn">Remove</button></div>') +
+      '</div>';
+
+    // audit
+    h += '<div class="panel panel-pad"><h3 style="margin-bottom:12px">Activity</h3><ul class="audit">' +
+      d.audit.map(function (a) {
+        return '<li><time>' + esc(fmtTime(a.at)) + '</time><span><b>' + esc(a.by) + '</b> · ' + esc(String(a.action).replace(/_/g, ' ')) +
+          (a.details && a.details.reason ? ' (' + esc(a.details.reason) + ')' : '') +
+          (a.details && a.details.weighted != null ? ' (' + a.details.weighted + ')' : '') +
+          (a.details && a.details.to ? ' (' + esc((a.details.to.type ? PRIZE_LABEL[a.details.to.type] + ', ' + a.details.to.stage : 'no prize')) + ')' : '') + '</span></li>';
+      }).join('') + '</ul></div>';
+
+    $('drawerBody').innerHTML = h;
+    $('drawerBody').scrollTop = 0;
+    bindDrawer(e);
+  }
+
+  function afterChange(msg) {
+    toast(msg);
+    renderDrawer();
+    if (state.tab === 'entries') loadEntries(); else load(state.tab);
+    refreshCounts();
+  }
+
+  function bindDrawer(e) {
+    var body = $('drawerBody');
+    body.querySelectorAll('[data-open]').forEach(function (b) {
+      b.addEventListener('click', function () { state.drawerId = b.dataset.open; if (state.drawerList.indexOf(b.dataset.open) < 0) state.drawerList = [b.dataset.open]; renderDrawer(); });
+    });
+    body.querySelectorAll('[data-moderate]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var status = b.dataset.moderate;
+        var payload = { status: status };
+        if (status === 'rejected') {
+          payload.reason = $('rejReason').value; payload.note = $('rejNote').value;
+          if (!payload.reason) { toast('Choose a reason for rejecting.', true); $('rejReason').focus(); return; }
+        }
+        b.disabled = true;
+        api('/entries/' + encodeURIComponent(e.entryId) + '/moderate', { method: 'POST', body: payload })
+          .then(function () { afterChange(e.entryId + (status === 'approved' ? ' approved.' : status === 'rejected' ? ' rejected.' : ' moved back to pending.')); })
+          .catch(function (err) { b.disabled = false; fail(err); });
+      });
+    });
+    var sliders = body.querySelectorAll('[data-crit]');
+    if (sliders.length) {
+      var calc = function () {
+        var total = 0;
+        state.me.criteria.forEach(function (c) { var v = Number($('sc_' + c.key).value); $('out_' + c.key).textContent = v; total += (v / 10) * c.weight; });
+        $('scoreTotal').textContent = total.toFixed(1) + ' / 100';
+      };
+      sliders.forEach(function (s) { s.addEventListener('input', calc); });
+      calc();
+      $('saveScore').addEventListener('click', function () {
+        var payload = {};
+        state.me.criteria.forEach(function (c) { payload[c.key] = Number($('sc_' + c.key).value); });
+        api('/entries/' + encodeURIComponent(e.entryId) + '/score', { method: 'POST', body: payload })
+          .then(function (d) { afterChange('Score saved: ' + d.myScore.weighted.toFixed(1) + ' / 100.'); }).catch(fail);
+      });
+    }
+    if ($('savePrize')) {
+      $('savePrize').addEventListener('click', function () {
+        var type = $('prizeType').value || null;
+        api('/entries/' + encodeURIComponent(e.entryId) + '/prize', { method: 'POST', body: { type: type, stage: $('prizeStage').value, notes: $('prizeNotes').value } })
+          .then(function () { afterChange(type ? 'Prize saved.' : 'Prize removed.'); }).catch(fail);
+      });
+    }
+    if ($('removeBtn')) {
+      $('removeBtn').addEventListener('click', function () {
+        api('/entries/' + encodeURIComponent(e.entryId) + '/remove', { method: 'POST', body: { reason: $('removeReason').value } })
+          .then(function () { afterChange(e.entryId + ' removed.'); }).catch(fail);
+      });
+    }
+    if ($('restoreBtn')) {
+      $('restoreBtn').addEventListener('click', function () {
+        api('/entries/' + encodeURIComponent(e.entryId) + '/restore', { method: 'POST' }).then(function () { afterChange(e.entryId + ' restored.'); }).catch(fail);
+      });
+    }
+  }
+
+  // ------------------------------------------------------------------ leaderboard
+  function loadLeaderboard() {
+    $('leaderboard').innerHTML = '<div class="loading">Loading…</div>';
+    return api('/leaderboard?limit=100').then(function (d) {
+      $('lbSub').textContent = "Approved entries ranked by average judges' score." + (d.unscored ? ' ' + fmtNum(d.unscored) + ' approved ' + (d.unscored === 1 ? 'entry is' : 'entries are') + ' not scored yet.' : '');
+      if (!d.items.length) { $('leaderboard').innerHTML = '<div class="empty"><b>No scored entries yet</b>Approve entries, then score them from their detail panel.</div>'; return; }
+      state.drawerList = d.items.map(function (e) { return e.entryId; });
+      $('leaderboard').innerHTML = '<table><thead><tr><th>Rank</th><th></th><th>Entry</th><th>Booth</th><th>Score</th><th>Judges</th><th>Prize</th></tr></thead><tbody>' +
+        d.items.map(function (e) {
+          return '<tr class="clickable" data-row="' + esc(e.entryId) + '" tabindex="0"><td class="rank">' + e.rank + '</td><td><img class="thumb" src="' + esc(e.urls.thumb) + '" alt=""></td>' +
+            '<td><b>' + esc(e.fullName) + '</b><br><span class="muted" style="font-size:.78rem">' + esc(e.entryId) + '</span></td><td>' + esc(e.booth.city) + '</td>' +
+            '<td class="num"><b>' + e.finalScore.toFixed(1) + '</b></td><td class="num">' + e.judges + '</td><td>' + (prizePill(e.prize) || '<span class="muted">–</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }).catch(fail);
+  }
+  document.addEventListener('click', function (ev) {
+    var row = ev.target.closest('[data-row]');
+    if (row) openDrawer(row.dataset.row, state.drawerList);
+  });
+  document.addEventListener('keydown', function (ev) {
+    var row = ev.target.closest && ev.target.closest('[data-row]');
+    if (row && ev.key === 'Enter') openDrawer(row.dataset.row, state.drawerList);
+  });
+
+  // ------------------------------------------------------------------ winners
+  function loadWinners() {
+    $('winners').innerHTML = '<div class="loading">Loading…</div>';
+    return api('/entries?prize=any&deleted=0&sort=score&pageSize=100').then(function (d) {
+      var slots = state.me.prizeSlots;
+      var block = function (type, title, sub) {
+        var list = d.items.filter(function (e) { return e.prize.type === type; });
+        var active = list.filter(function (e) { return e.prize.stage !== 'forfeited'; });
+        var forfeited = list.filter(function (e) { return e.prize.stage === 'forfeited'; });
+        var rows = '';
+        for (var i = 0; i < slots[type]; i++) {
+          var e = active[i];
+          rows += e
+            ? '<div class="slot"><span class="n">' + (i + 1) + '</span><img src="' + esc(e.urls.thumb) + '" alt=""><span class="who"><b>' + esc(e.fullName) + '</b><span>' + esc(e.entryId) + ' · ' + esc(e.booth.city) + ' · ' + (e.finalScore == null ? 'not scored' : e.finalScore.toFixed(1)) + '</span></span>' +
+              '<span class="row-gap"><label class="sr-only" for="stage_' + esc(e.entryId) + '">Stage</label><select id="stage_' + esc(e.entryId) + '" data-stage="' + esc(e.entryId) + '" data-type="' + type + '">' +
+              state.me.prizeStages.map(function (s) { return '<option value="' + s + '"' + (e.prize.stage === s ? ' selected' : '') + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>'; }).join('') +
+              '</select><button class="btn btn-sm" type="button" data-row="' + esc(e.entryId) + '">Open</button></span></div>'
+            : '<div class="slot empty-slot"><span class="n">' + (i + 1) + '</span><span>Open slot. Assign from the Leaderboard or an entry\u2019s detail panel.</span></div>';
+        }
+        if (forfeited.length) {
+          rows += '<p class="sub" style="margin-top:8px">Forfeited: ' + forfeited.map(function (e) { return esc(e.entryId); }).join(', ') + '</p>';
+        }
+        return '<div class="panel panel-pad"><div class="sec-title"><div><h3>' + title + '</h3><p class="sub">' + sub + '</p></div><span class="num"><b>' + active.length + '</b> / ' + slots[type] + '</span></div><div class="slot-list">' + rows + '</div></div>';
+      };
+      state.drawerList = d.items.map(function (e) { return e.entryId; });
+      $('winners').innerHTML = block('phone', 'OPPO Find X10', 'Top ' + slots.phone + ' winners') + block('voucher', 'MakeMyTrip vouchers', 'Next ' + slots.voucher + ' winners, Rs 5,000 each');
+      $('winners').querySelectorAll('[data-stage]').forEach(function (sel) {
+        sel.addEventListener('change', function () {
+          api('/entries/' + encodeURIComponent(sel.dataset.stage) + '/prize', { method: 'POST', body: { type: sel.dataset.type, stage: sel.value } })
+            .then(function () { toast('Stage updated.'); loadWinners(); }).catch(function (err) { fail(err); loadWinners(); });
+        });
+      });
+    }).catch(fail);
+  }
+
+  // ------------------------------------------------------------------ booths
+  function loadBooths() {
+    $('booths').innerHTML = '<div class="loading">Loading…</div>';
+    return api('/booths').then(function (d) {
+      $('boothsSub').textContent = d.items.length + ' booths. Links use ' + d.baseUrl + '. A link without a booth name opens the ' + (d.items.find(function (b) { return b.isBase; }) || {}).city + ' booth.';
+      $('booths').innerHTML = d.items.map(function (b) {
+        var qr = API + '/booths/' + encodeURIComponent(b.slug);
+        return '<div class="panel booth"><div class="top"><div><h3>' + esc(b.name) + '</h3><span class="muted" style="font-size:.82rem">' + esc(b.city) + ', ' + esc(b.state) + ' · ' + esc(b.boothId) + '</span></div>' +
+          (b.active ? '<span class="pill approved">Live</span>' : '<span class="pill removed">Inactive</span>') + '</div>' +
+          '<img class="qr" src="' + qr + '/qr.svg" alt="QR code for ' + esc(b.name) + '" loading="lazy">' +
+          '<div class="url"><span>' + esc(b.url) + '</span><button class="btn btn-sm" type="button" data-copy="' + esc(b.url) + '">Copy</button></div>' +
+          '<div class="row-gap" style="justify-content:space-between"><span class="muted" style="font-size:.82rem"><b class="num" style="color:var(--text)">' + fmtNum(b.entries) + '</b> entries</span>' +
+          '<span class="actions"><a class="btn btn-sm" href="' + qr + '/qr.png">PNG</a><a class="btn btn-sm" href="' + qr + '/qr.svg?download=1">SVG</a></span></div></div>';
+      }).join('');
+    }).catch(fail);
+  }
+  document.addEventListener('click', function (ev) {
+    var c = ev.target.closest('[data-copy]');
+    if (!c) return;
+    (navigator.clipboard ? navigator.clipboard.writeText(c.dataset.copy) : Promise.reject())
+      .then(function () { toast('Link copied.'); }, function () { toast('Copy failed. Select the link and copy it manually.', true); });
+  });
+
+  // ------------------------------------------------------------------ boot
+  function boot() {
+    api('/me').then(function (me) {
+      state.me = me;
+      $('whoAmI').textContent = 'Signed in';
+      var labels = { open: 'Contest open', not_open: 'Not open yet', closed: 'Contest closed' };
+      $('campaignStatus').textContent = labels[me.campaign.status] + (me.database === 'memory' ? ' · local test data' : '');
+      $('fBooth').innerHTML = '<option value="">All booths</option>' + me.booths.map(function (b) { return '<option value="' + esc(b.boothId) + '">' + esc(b.city) + ' · ' + esc(b.name) + '</option>'; }).join('');
+      $('bulkReason').innerHTML = '<option value="">Reject with reason…</option>' + me.rejectReasons.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('');
+      $('viewLogin').hidden = true; $('viewApp').hidden = false;
+      var hash = (location.hash || '').replace('#', '');
+      setTab(['overview', 'entries', 'leaderboard', 'winners', 'booths'].indexOf(hash) >= 0 ? hash : 'overview');
+      if (state.tab !== 'overview') refreshCounts();
+    }).catch(function (err) {
+      if (err.status === 503) {
+        document.body.innerHTML = '<div class="login"><div class="login-card"><span class="brand">Selfie Booth Admin</span><h1>Not configured</h1><p>' + esc(err.message) + '</p></div></div>';
+        return;
+      }
+      showLogin();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
